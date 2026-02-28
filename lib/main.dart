@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:app_seguridadmx/features/auth/presentacion/screens/pantalla_bienvenida.dart';
+import 'package:app_seguridadmx/features/auth/presentacion/screens/pantalla_registro.dart';
+import 'package:app_seguridadmx/features/auth/presentacion/pantalla_login_user.dart'; // Verifica que esté aquí
+import 'package:app_seguridadmx/rutas/rutas_app.dart';
+import 'package:app_seguridadmx/features/users/presentacion/screens/home_usuario_screen.dart';
+import 'package:app_seguridadmx/features/users/presentacion/screens/seleccionar_alarma_screen.dart';
+import 'package:app_seguridadmx/features/users/presentacion/screens/seleccionar_contactos_screen.dart';
+
+
+void main() {
+  runApp(const MiApp());
+}
+
+class MiApp extends StatelessWidget {
+  const MiApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      initialRoute: AppRutas.bienvenida,
+      routes: {
+        AppRutas.bienvenida: (_) => const PantallaBienvenida(),
+        AppRutas.registroUsuario: (_) => const RegistroUsuarioScreen(),
+        AppRutas.loginUsuario: (_) => LoginUsuarioScreen(),
+        AppRutas.homeUsuario: (_) => const HomeUsuarioScreen(),
+        AppRutas.seleccionarAlarma: (_) => const SeleccionarAlarmaScreen(),
+        AppRutas.seleccionarContactos: (_) => SeleccionarContactosScreen(),
+      },
+    );
+  }
+}
