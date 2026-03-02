@@ -28,7 +28,7 @@ class HomeUsuarioScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const UsuarioBottomNavWidget(currentIndex: 0),
+      bottomNavigationBar: UsuarioBottomNavWidget(currentIndex: 0),
     );
   }
 }

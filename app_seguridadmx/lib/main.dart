@@ -6,6 +6,7 @@ import 'package:app_seguridadmx/rutas/rutas_app.dart';
 import 'package:app_seguridadmx/features/users/presentacion/screens/home_usuario_screen.dart';
 import 'package:app_seguridadmx/features/users/presentacion/screens/seleccionar_alarma_screen.dart';
 import 'package:app_seguridadmx/features/users/presentacion/screens/seleccionar_contactos_screen.dart';
+import 'package:app_seguridadmx/features/users/presentacion/screens/mapa_screen.dart';
 
 
 void main() {
@@ -27,6 +28,7 @@ class MiApp extends StatelessWidget {
         AppRutas.homeUsuario: (_) => const HomeUsuarioScreen(),
         AppRutas.seleccionarAlarma: (_) => const SeleccionarAlarmaScreen(),
         AppRutas.seleccionarContactos: (_) => SeleccionarContactosScreen(),
+        AppRutas.mapa: (_) => MapaScreen(),
       },
     );
   }

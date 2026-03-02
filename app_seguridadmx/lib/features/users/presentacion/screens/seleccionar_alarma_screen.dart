@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:app_seguridadmx/app/tema/colors_app.dart';
 import '../widgets/opcion_alarma_card.dart';
+import '../widgets/map_controls_widget.dart';
+import '../widgets/alerta_activa_card.dart';
+import 'mapa_screen.dart';
 
 class SeleccionarAlarmaScreen extends StatefulWidget {
   const SeleccionarAlarmaScreen({super.key});
@@ -12,6 +15,7 @@ class SeleccionarAlarmaScreen extends StatefulWidget {
 
 class _SeleccionarAlarmaScreenState extends State<SeleccionarAlarmaScreen> {
   String _tipoSeleccionado = 'publica';
+  String? _emergenciaSeleccionada;
 
   @override
   Widget build(BuildContext context) {
@@ -117,24 +121,71 @@ class _SeleccionarAlarmaScreenState extends State<SeleccionarAlarmaScreen> {
                     onTap: () =>
                         setState(() => _tipoSeleccionado = 'privada'),
                   ),
+
+                  const SizedBox(height: 32),
+
+                  /// TIPO DE EMERGENCIA
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Tipo de emergencia',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      _chipEmergencia('Robo', Icons.security),
+                      _chipEmergencia('Incendio',
+                          Icons.local_fire_department),
+                      _chipEmergencia('Violencia',
+                          Icons.warning_amber_rounded),
+                      _chipEmergencia('Emergencia médica',
+                          Icons.medical_services),
+                      _chipEmergencia('Sospechoso',
+                          Icons.visibility),
+                    ],
+                  ),
+
+                  const SizedBox(height: 40),
                 ],
               ),
             ),
           ),
 
-          /// Botón inferior
+          /// BOTÓN INFERIOR
           Padding(
             padding: const EdgeInsets.all(24.0),
             child: SizedBox(
               width: double.infinity,
               height: 56,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  // Aquí irá la lógica real
-                },
+                onPressed: _emergenciaSeleccionada == null
+                    ? null
+                    : () {
+                        Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => MapaScreen(
+                              tipoEmergencia: _emergenciaSeleccionada,
+                              alcance: _tipoSeleccionado,
+                            ),
+                            ),
+                          );
+                      },
                 style: ElevatedButton.styleFrom(
                   backgroundColor:
                       ColoresApp.rojoPrincipal,
+                  disabledBackgroundColor:
+                      Colors.grey.shade700,
                   shape: RoundedRectangleBorder(
                     borderRadius:
                         BorderRadius.circular(12),
@@ -156,6 +207,55 @@ class _SeleccionarAlarmaScreenState extends State<SeleccionarAlarmaScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _chipEmergencia(String label, IconData icon) {
+    final bool seleccionada =
+        _emergenciaSeleccionada == label;
+
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _emergenciaSeleccionada = label;
+        });
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(
+            horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: seleccionada
+              ? ColoresApp.rojoPrincipal
+              : const Color(0xFF1E1E1E),
+          borderRadius:
+              BorderRadius.circular(12),
+          border: Border.all(
+            color: seleccionada
+                ? ColoresApp.rojoPrincipal
+                : Colors.white12,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 18,
+              color: Colors.white,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
