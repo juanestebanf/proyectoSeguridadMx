@@ -13,20 +13,12 @@ class AccionesRapidasWidget extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          const AccionRapidaItemWidget(
-            icon: Icons.history,
-            label: 'Historial',
-          ),
           AccionRapidaItemWidget(
             icon: Icons.contact_phone_outlined,
             label: 'Contactos',
             onTap: () {
               Navigator.pushNamed(context, '/seleccionar-contactos');
             },
-          ),
-          const AccionRapidaItemWidget(
-            icon: Icons.settings_outlined,
-            label: 'Ajustes',
           ),
         ],
       ),

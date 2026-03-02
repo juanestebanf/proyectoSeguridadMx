@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:app_seguridadmx/features/users/presentacion/widgets/usuario_bottom_nav_widget.dart';
 
 class PerfilUsuarioScreen extends StatelessWidget {
   const PerfilUsuarioScreen({super.key});
@@ -51,7 +52,7 @@ class PerfilUsuarioScreen extends StatelessWidget {
               const SizedBox(height: 15),
 
               const Text(
-                "Juan Pérez",
+                "Juan Fuentes",
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 22,
@@ -95,7 +96,7 @@ class PerfilUsuarioScreen extends StatelessWidget {
                 title: "Datos Personales",
                 bgColor: cardDark,
                 onTap: () {
-                  Navigator.pushNamed(context, '/datosPersonales');
+                  Navigator.pushNamed(context, '/datos-personales');
                 },
               ),
 
@@ -105,7 +106,7 @@ class PerfilUsuarioScreen extends StatelessWidget {
                 title: "Seguridad de la Cuenta",
                 bgColor: cardDark,
                 onTap: () {
-                  Navigator.pushNamed(context, '/seguridadCuenta');
+                  Navigator.pushNamed(context, '/seguridad-cuenta');
                 },
               ),
 
@@ -115,17 +116,7 @@ class PerfilUsuarioScreen extends StatelessWidget {
                 title: "Gestionar Contactos",
                 bgColor: cardDark,
                 onTap: () {
-                  Navigator.pushNamed(context, '/gestionarContactos');
-                },
-              ),
-
-              _buildOptionItem(
-                context,
-                icon: Icons.history,
-                title: "Historial de Alarmas",
-                bgColor: cardDark,
-                onTap: () {
-                  Navigator.pushNamed(context, '/historialAlarmas');
+                  Navigator.pushNamed(context, '/gestionar-contactos');
                 },
               ),
 
@@ -135,7 +126,7 @@ class PerfilUsuarioScreen extends StatelessWidget {
                 title: "Preferencias de Notificación",
                 bgColor: cardDark,
                 onTap: () {
-                  Navigator.pushNamed(context, '/preferenciasNotificacion');
+                  Navigator.pushNamed(context, '/preferencias-notificacion');
                 },
               ),
 
@@ -175,6 +166,8 @@ class PerfilUsuarioScreen extends StatelessWidget {
           ),
         ),
       ),
+      bottomNavigationBar:
+      const UsuarioBottomNavWidget(currentIndex: 3),
     );
   }
 
@@ -229,7 +222,7 @@ class PerfilUsuarioScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
               Navigator.pushReplacementNamed(
-                  context, '/login');
+                  context, '/login-usuario');
             },
             child: const Text("Cerrar sesión",
                 style: TextStyle(color: Colors.red)),

@@ -30,17 +30,17 @@ class UsuarioBottomNavWidget extends StatelessWidget {
             Navigator.pushReplacementNamed(context, AppRutas.mapa);
             break;
           case 2:
-            // Navigator.pushReplacementNamed(context, '/ayuda');
+            Navigator.pushReplacementNamed(context, AppRutas.historialAlarmas);
             break;
           case 3:
-            // Navigator.pushReplacementNamed(context, '/perfil');
+             Navigator.pushReplacementNamed(context, AppRutas.perfil);
             break;
         }
       },
       items: const [
         BottomNavigationBarItem(icon: Icon(Icons.home), label: 'INICIO'),
         BottomNavigationBarItem(icon: Icon(Icons.map_outlined), label: 'MAPA'),
-        BottomNavigationBarItem(icon: Icon(Icons.info_outline), label: 'AYUDA'),
+        BottomNavigationBarItem(icon: Icon(Icons.info_outline), label: 'HISTORIAL'),
         BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'PERFIL'),
       ],
     );
